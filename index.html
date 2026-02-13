@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mutu ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            animation: move 4s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+            text-align: center;
+            width: 320px;
+            z-index: 10;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .meme-emoji {
+            font-size: 80px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.8rem; margin: 10px 0; }
+        p { color: #555; font-size: 1.1rem; line-height: 1.4; }
+
+        .btn-group { 
+            margin-top: 30px; 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #yesBtn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3); 
+        }
+
+        #noBtn { 
+            background-color: #adb5bd; 
+            color: white; 
+            z-index: 100;
+        }
+
+        .success-gif {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="card" id="mainCard">
+        <div class="meme-emoji">🫶</div>
+        <h1>Mero Mutu ❤️</h1>
+        <p>I have a question for you...</p>
+        <p style="font-size: 1.3rem; color: #ff4d6d;"><strong>Will you be my Valentine?</strong></p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="handleNoClick()" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        let noCount = 0;
+        function moveNo() {
+            if (noCount < 3) {
+                const btn = document.getElementById('noBtn');
+                const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+                btn.style.position = 'fixed';
+                btn.style.left = x + 'px';
+                btn.style.top = y + 'px';
+            }
+        }
+
+        function handleNoClick() {
+            noCount++;
+            if (noCount == 1) {
+                alert("Please try again my love! 😘");
+            } else if (noCount == 2) {
+                alert("Don't do this Paduwi, click 'Yes' here! ❤️");
+            } else {
+                alert("No more 'No' options Kalu, you have to say Yes! 🥰");
+                document.getElementById('noBtn').style.display = 'none';
+                document.getElementById('yesBtn').style.transform = 'scale(2.5)';
+            }
+        }
+
+        function celebrate() {
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <h1 style="font-size: 2rem; animation: popIn 0.5s;">Yesss! 🥰</h1>
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZidXN4Z3B0ZzR3bmZidXN4Z3B0ZzR3bmZidXN4Z3B0ZzR3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif" class="success-gif">
+                <p style="font-size: 1.1rem; margin-top: 15px; color: #333;">
+                    "हजारौँको भिडमा पनि मेरो आँखाले सधैँ तिमीलाई नै खोज्नेछ। तिमी मेरो प्रेमिका मात्र होइनौ <strong>'पाडुवी'</strong>, तिमी त मेरो <strong>'मुटु'</strong> र मेरो सधैँको प्यारी <strong>'कालु'</strong> हौ।"
+                </p>
+                <h2 style="color: #ff4d6d; margin-top: 10px;">I Love You Mero Sanu! ❤️</h2>
+            `;
+            document.body.style.backgroundColor = "#ff4d6d";
+        }
+    </script>
+</body>
+</html>
